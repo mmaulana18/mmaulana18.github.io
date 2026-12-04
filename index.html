@@ -64,7 +64,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .btn {
       display: inline-block;
@@ -73,15 +73,52 @@
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
     }
     .btn-primary {
       background: var(--accent);
       color: #ffffff;
+      border: none;
     }
     .btn-secondary {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
+    }
+    .support-box {
+      display: none;
+      margin: 0 auto 22px;
+      padding: 14px 16px;
+      background: #12151b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .support-box.open { display: block; }
+    .support-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .support-email {
+      color: var(--text);
+      font-weight: 600;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #1f2430;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
     footer {
       font-size: 12px;
@@ -111,12 +148,36 @@
 
     <div class="links">
       <a class="btn btn-primary" href="./privacy-policy.html">Privacy Policy</a>
-      <a class="btn btn-secondary" href="mailto:granzcreative18@gmail.com">Contact Support</a>
+      <button type="button" class="btn btn-secondary" id="supportToggle">Contact Support</button>
+    </div>
+
+    <div class="support-box" id="supportBox">
+      Need help with Sujuva? Reach us anytime at:
+      <div class="support-row">
+        <a class="support-email" href="mailto:granzcreative18@gmail.com">granzcreative18@gmail.com</a>
+        <button type="button" class="copy-btn" id="copyEmailBtn">Copy Email</button>
+      </div>
     </div>
 
     <footer>
       &copy; GranzDev &middot; Independent remote control app, not affiliated with Google LLC or any TV brand.
     </footer>
   </main>
+
+  <script>
+    const toggle = document.getElementById('supportToggle');
+    const box = document.getElementById('supportBox');
+    const copyBtn = document.getElementById('copyEmailBtn');
+    toggle.addEventListener('click', () => box.classList.toggle('open'));
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('granzcreative18@gmail.com');
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 1800);
+      } catch {
+        copyBtn.textContent = 'Select & Copy';
+      }
+    });
+  </script>
 </body>
 </html>
